@@ -4,6 +4,18 @@ Event tickets for Kenya, paid with M-Pesa. Customers pick tickets, approve an
 M-Pesa prompt on their phone, and get QR tickets on screen and by SMS. Staff
 scan the QR codes at the gate with their own phones.
 
+## Screenshots
+
+Taken in test mode (payment simulator, no real money or SMS).
+
+| Event page | Pick tickets |
+|---|---|
+| ![Event page](docs/screenshots/event.jpg) | ![Ticket types and quantities](docs/screenshots/pick-tickets.jpg) |
+| **M-Pesa prompt (test mode)** | **QR tickets after payment** |
+| ![M-Pesa prompt](docs/screenshots/mpesa-prompt.jpg) | ![QR tickets](docs/screenshots/qr-tickets.jpg) |
+| **Admin: event dashboard** | **Admin: orders** |
+| ![Admin event dashboard](docs/screenshots/admin-event.jpg) | ![Admin orders](docs/screenshots/admin-orders.jpg) |
+
 ## Start it
 
 Needs Node.js 24 or newer.
