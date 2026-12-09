@@ -1,0 +1,611 @@
+/* Junub-Adik look, loaded after site.css: South Sudan flag colours on a warm
+   light page, poster-style bold type, a woven pattern down both sides of the
+   page and price "stamps" on the tickets. Remove this file's <link> to go back
+   to the night theme. */
+
+:root {
+  --ss-black: #111111;
+  --ss-red: #d21034;
+  --ss-green: #078930;
+  --ss-blue: #0f47af;
+  --ss-yellow: #fcdd09;
+
+  --night: #fff8e7;
+  --night-2: #ffffff;
+  --night-3: #f3e9d2;
+  --line: rgba(17, 17, 17, 0.18);
+  --text: #111111;
+  --muted: #55524c;
+  --gold: var(--ss-yellow);
+  --gold-deep: #f2bf00;
+  --ember: #ff8a00;
+  --bad: #c4102d;
+  --warn: #b45a00;
+  --shadow: 0 14px 34px rgba(17, 17, 17, 0.18);
+  --hard-shadow: 5px 5px 0 var(--ss-black);
+  --font-display: "Anton", "Impact", "Arial Narrow", sans-serif;
+  --stripe: linear-gradient(
+    180deg,
+    var(--ss-black) 0 26%,
+    #fff 26% 34%,
+    var(--ss-red) 34% 66%,
+    #fff 66% 74%,
+    var(--ss-green) 74% 100%
+  );
+  --weave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='60' viewBox='0 0 28 60'%3E%3Crect width='28' height='60' fill='%23fff8e7'/%3E%3Cpath d='M0 0L14 8L28 0V5L14 13L0 5Z' fill='%23111'/%3E%3Cpath d='M0 12L14 20L28 12V17L14 25L0 17Z' fill='%23d21034'/%3E%3Cpath d='M0 24L14 32L28 24V29L14 37L0 29Z' fill='%23078930'/%3E%3Cpath d='M0 36L14 44L28 36V41L14 49L0 41Z' fill='%230f47af'/%3E%3Cpath d='M14 50.5l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z' fill='%23fcdd09'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+
+body {
+  background: var(--night);
+}
+
+a {
+  color: var(--ss-blue);
+}
+
+/* ---------- Woven side borders (every screen; slimmer on phones) ---------- */
+
+:root {
+  --edge: 14px;
+}
+
+@media (min-width: 900px) {
+  :root {
+    --edge: 28px;
+  }
+}
+
+body {
+  padding: 0 var(--edge);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: var(--edge);
+  background: var(--weave) repeat-y;
+  /* The pattern tile is 28 x 60; scale it down with the border. */
+  background-size: var(--edge) calc(var(--edge) * 60 / 28);
+  z-index: 40;
+  pointer-events: none;
+}
+
+body::before {
+  left: 0;
+  border-right: 2px solid var(--ss-black);
+}
+
+body::after {
+  right: 0;
+  border-left: 2px solid var(--ss-black);
+}
+
+/* Keep the phone checkout bar between the borders. */
+.buy-bar {
+  left: var(--edge);
+  right: var(--edge);
+}
+
+/* ---------- Type ---------- */
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+}
+
+h1 {
+  font-size: clamp(2.6rem, 8vw, 5rem);
+}
+
+h2 {
+  font-size: clamp(1.8rem, 4.6vw, 2.8rem);
+}
+
+h3 {
+  font-family: var(--font-body);
+  font-weight: 800;
+}
+
+.eyebrow {
+  background: var(--ss-red);
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 999px;
+  letter-spacing: 0.12em;
+}
+
+.lead {
+  color: #3d3a35;
+}
+
+/* ---------- Header: flag-blue bar with a stripe under it ---------- */
+
+.site-header {
+  background: var(--ss-blue);
+  border-bottom: 0;
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.site-header::after {
+  content: "";
+  display: block;
+  height: 12px;
+  background: var(--stripe);
+}
+
+.brand,
+.header-nav a {
+  color: #fff;
+}
+
+.brand-mark {
+  fill: var(--ss-yellow);
+}
+
+.brand-mark-star {
+  fill: var(--ss-blue);
+}
+
+.brand-text {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 1.35rem;
+}
+
+.brand-text small {
+  color: var(--ss-yellow);
+}
+
+.header-nav a {
+  text-transform: uppercase;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 0.85rem;
+}
+
+.header-nav .pill-link {
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+  border: 2px solid var(--ss-black);
+  box-shadow: 3px 3px 0 var(--ss-black);
+}
+
+.header-nav .pill-link:hover {
+  border-color: var(--ss-black);
+  transform: translate(-1px, -1px);
+}
+
+/* Phones: keep the logo and both links on one line between the side borders. */
+@media (max-width: 459px) {
+  .header-row > .brand,
+  .header-nav a {
+    white-space: nowrap;
+  }
+  .brand {
+    gap: 8px;
+  }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+  }
+  .brand-text {
+    font-size: 1.1rem;
+  }
+  .header-nav {
+    gap: 10px;
+  }
+  .header-nav a {
+    font-size: 0.78rem;
+  }
+  .header-nav .pill-link {
+    padding: 7px 12px;
+  }
+}
+
+/* ---------- Buttons: poster-style, with a hard shadow ---------- */
+
+.btn {
+  border: 2px solid var(--ss-black);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 800;
+  box-shadow: 4px 4px 0 var(--ss-black);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--ss-black);
+}
+
+.btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ss-black);
+}
+
+.btn-primary,
+.btn-primary:hover:not(:disabled) {
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+}
+
+.btn-ghost {
+  background: #fff;
+  color: var(--ss-black);
+}
+
+.btn-ghost:hover {
+  border-color: var(--ss-black);
+}
+
+/* ---------- Home hero ---------- */
+
+.hero-bg {
+  opacity: 0.22;
+}
+
+.hero::after {
+  background: linear-gradient(180deg, rgba(255, 248, 231, 0.35), var(--night) 92%);
+}
+
+.hero-poster,
+.event-poster {
+  border: 3px solid var(--ss-black);
+  box-shadow: 10px 10px 0 var(--ss-blue);
+}
+
+.poster-motion.pm-live .hero-poster {
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.fact-label {
+  color: var(--ss-red);
+}
+
+/* ---------- Event cards ---------- */
+
+.event-card {
+  background: #fff;
+  border: 3px solid var(--ss-black);
+  box-shadow: var(--hard-shadow);
+}
+
+.event-card:hover {
+  border-color: var(--ss-black);
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0 var(--ss-red);
+}
+
+.event-card-poster {
+  border-bottom: 3px solid var(--ss-black);
+}
+
+.event-card-body .eyebrow {
+  align-self: flex-start;
+}
+
+.event-card-body h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.link-arrow {
+  color: var(--ss-red);
+  font-weight: 800;
+}
+
+.date-chip {
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+  border: 2px solid var(--ss-black);
+}
+
+/* ---------- How it works: one flag colour per step ---------- */
+
+.how > h2 {
+  font-size: clamp(2.4rem, 7vw, 4.2rem);
+}
+
+.steps li {
+  border: 3px solid var(--ss-black);
+  box-shadow: var(--hard-shadow);
+  color: #fff;
+}
+
+.steps li:nth-child(1) {
+  background: var(--ss-blue);
+}
+
+.steps li:nth-child(2) {
+  background: var(--ss-red);
+}
+
+.steps li:nth-child(3) {
+  background: var(--ss-green);
+}
+
+.steps h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.6rem;
+}
+
+.steps p {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.steps b {
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+  border: 2px solid var(--ss-black);
+  font-size: 1.1rem;
+}
+
+/* ---------- Event page: tickets with price stamps ---------- */
+
+.facts-cards li,
+.card,
+.checkout {
+  background: #fff;
+  border: 2px solid var(--ss-black);
+}
+
+.ticket-row {
+  background: #fff;
+  border: 3px solid var(--ss-black);
+  box-shadow: var(--hard-shadow);
+  grid-template-columns: 1fr auto;
+  padding: 18px 18px 18px 22px;
+  position: relative;
+  overflow: hidden;
+}
+
+.ticket-row::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 8px;
+  background: var(--row-colour, var(--ss-blue));
+}
+
+.ticket-row:nth-of-type(3n + 1) {
+  --row-colour: var(--ss-yellow);
+}
+
+.ticket-row:nth-of-type(3n + 2) {
+  --row-colour: var(--ss-blue);
+}
+
+.ticket-row:nth-of-type(3n) {
+  --row-colour: var(--ss-red);
+}
+
+.ticket-row.is-picked {
+  border-color: var(--ss-black);
+  background: #fffbe6;
+  box-shadow: 7px 7px 0 var(--ss-green);
+}
+
+.ticket-info h3 {
+  font-family: var(--font-display);
+  font-weight: 400;
+  text-transform: uppercase;
+  font-size: 1.7rem;
+  line-height: 1;
+}
+
+/* The price as a round stamp, tilted like a sticker on a poster. */
+.ticket-price {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  border: 3px solid var(--ss-black);
+  background: var(--row-colour, var(--ss-yellow));
+  color: var(--ss-black);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.05;
+  text-align: center;
+  padding: 8px;
+  transform: rotate(-8deg);
+  box-shadow: 3px 3px 0 var(--ss-black);
+}
+
+.ticket-row:nth-of-type(3n + 2) .ticket-price,
+.ticket-row:nth-of-type(3n) .ticket-price {
+  color: #fff;
+}
+
+.stepper {
+  border: 2px solid var(--ss-black);
+  background: #fff;
+}
+
+.deadline {
+  color: var(--ss-red);
+  font-weight: 700;
+}
+
+.field input {
+  background: #fff;
+  border: 2px solid var(--ss-black);
+  color: var(--ss-black);
+}
+
+.form-error {
+  color: var(--bad);
+  background: #ffe9ec;
+}
+
+.about p,
+.prose p {
+  color: #2e2b27;
+}
+
+.buy-bar {
+  background: #fff;
+  border-top: 3px solid var(--ss-black);
+}
+
+@media (min-width: 860px) {
+  .buy-bar {
+    background: transparent;
+    border-top: 0;
+  }
+  .buy-bar-row {
+    background: #fff;
+    border: 3px solid var(--ss-black);
+    box-shadow: var(--hard-shadow);
+  }
+}
+
+/* ---------- Ticket page ---------- */
+
+.ticket {
+  color: var(--ss-black);
+  border: 3px solid var(--ss-black);
+}
+
+.ticket-top {
+  background: var(--ss-blue);
+  color: #fff;
+}
+
+.ticket-top .eyebrow {
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+}
+
+.ticket-top .muted {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.ticket-type {
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+  border: 2px solid var(--ss-black);
+}
+
+/* ---------- Footer: flag stripe, rolling slogan, black base ---------- */
+
+.site-footer {
+  background: var(--ss-black);
+  color: #fff;
+  border-top: 0;
+  padding-top: 0;
+}
+
+.site-footer::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: var(--stripe);
+}
+
+.footer-banner {
+  overflow: hidden;
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+  border-bottom: 3px solid var(--ss-black);
+  margin-bottom: 36px;
+  white-space: nowrap;
+}
+
+.footer-banner-track {
+  display: inline-flex;
+  gap: 40px;
+  padding: 12px 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.6vw, 1.5rem);
+  text-transform: uppercase;
+  animation: banner-roll 26s linear infinite;
+}
+
+.footer-banner-track span::after {
+  content: "★";
+  color: var(--ss-blue);
+  margin-left: 40px;
+}
+
+@keyframes banner-roll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .footer-banner-track {
+    animation: none;
+  }
+}
+
+.site-footer .brand,
+.footer-links a {
+  color: #fff;
+}
+
+.site-footer .muted,
+.footer-bottom,
+.staff-link {
+  color: #bdb8ae;
+}
+
+.footer-bottom {
+  border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+/* ---------- Video banner ---------- */
+
+.video-banner-title {
+  font-weight: 400;
+  color: var(--ss-yellow);
+  -webkit-text-stroke: 1px var(--ss-black);
+}
+
+.sound-toggle {
+  background: var(--ss-yellow);
+  color: var(--ss-black);
+  border-color: var(--ss-black);
+  box-shadow: 2px 2px 0 var(--ss-black);
+}
+
+.video-banner .btn {
+  box-shadow: 3px 3px 0 var(--ss-black);
+}
+
+.sound-toggle[aria-pressed="true"] {
+  background: var(--ss-green);
+  color: #fff;
+}
+
+/* The slogan band moved up under the home video, with the flag stripe above it. */
+.slogan-band::before {
+  content: "";
+  display: block;
+  height: 10px;
+  background: var(--stripe);
+}
+
+.slogan-band .footer-banner {
+  margin-bottom: 0;
+}

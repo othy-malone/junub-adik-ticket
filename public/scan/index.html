@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#120d1c" />
+    <title>Gate Scanner | Junub-Adik Ticket</title>
+    <link rel="icon" href="/img/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="/css/staff.css?v=2" />
+  </head>
+  <body class="scanner-body">
+    <!-- 1. Sign in -->
+    <section class="screen" id="screen-login" hidden>
+      <form class="panel" id="login-form">
+        <img src="/img/icon.svg" alt="" class="panel-logo" />
+        <h1>Gate scanner</h1>
+        <p class="muted">Sign in with the staff account you were given.</p>
+        <label class="field"><span>Username</span><input name="username" autocomplete="username" autocapitalize="none" required /></label>
+        <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required /></label>
+        <p class="error" id="login-error" hidden></p>
+        <button class="btn btn-gold btn-block" type="submit">Sign in</button>
+      </form>
+    </section>
+
+    <!-- 2. Pick the event -->
+    <section class="screen" id="screen-events" hidden>
+      <div class="panel">
+        <h1>Which event?</h1>
+        <p class="muted">Signed in as <b id="staff-name"></b></p>
+        <div id="event-list" class="event-pick"></div>
+        <button class="btn btn-ghost btn-block" type="button" data-logout>Sign out</button>
+      </div>
+    </section>
+
+    <!-- 3. Scanning -->
+    <section class="screen scan-screen" id="screen-scan" hidden>
+      <header class="scan-top">
+        <button type="button" class="icon-btn" id="back-to-events" aria-label="Change event">‹</button>
+        <div class="scan-title">
+          <b id="scan-event"></b>
+          <span><span id="count-inside">0</span> in / <span id="count-issued">0</span> sold</span>
+        </div>
+        <button type="button" class="icon-btn" id="toggle-manual" aria-label="Type a code">⌨</button>
+      </header>
+      <div class="camera">
+        <video id="video" playsinline muted></video>
+        <canvas id="frame" hidden></canvas>
+        <div class="aim" aria-hidden="true"></div>
+        <p class="camera-msg" id="camera-msg">Starting camera…</p>
+      </div>
+      <form class="manual" id="manual-form" hidden>
+        <input name="code" placeholder="Ticket code" autocomplete="off" autocapitalize="none" />
+        <button class="btn btn-gold" type="submit">Check</button>
+      </form>
+      <p class="scan-hint">Point the camera at the ticket QR code.</p>
+    </section>
+
+    <!-- Result, shown over everything -->
+    <div class="result" id="result" hidden role="alert">
+      <div class="result-icon" id="result-icon"></div>
+      <h2 id="result-title"></h2>
+      <p class="result-type" id="result-type"></p>
+      <p id="result-detail"></p>
+      <button class="btn btn-light" type="button" id="result-next">Scan next</button>
+    </div>
+
+    <script src="/vendor/jsQR.js" defer></script>
+    <script src="/js/common.js" defer></script>
+    <script src="/scan/scan.js" defer></script>
+  </body>
+</html>

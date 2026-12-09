@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#2a1745"/>
+      <stop offset="0.55" stop-color="#7a2d4f"/>
+      <stop offset="1" stop-color="#f08a2e"/>
+    </linearGradient>
+    <radialGradient id="sun" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#ffd27a"/>
+      <stop offset="1" stop-color="#f5b23d" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="1000" fill="url(#sky)"/>
+  <circle cx="400" cy="690" r="300" fill="url(#sun)"/>
+  <circle cx="400" cy="700" r="130" fill="#ffc35a"/>
+  <path d="M0 780 C150 720 260 760 400 740 S650 700 800 760 V1000 H0Z" fill="#120d1c"/>
+  <g fill="#120d1c">
+    <rect x="80" y="840" width="6" height="90"/><rect x="714" y="840" width="6" height="90"/>
+  </g>
+  <g fill="#ffffff" opacity="0.75">
+    <circle cx="120" cy="120" r="2"/><circle cx="260" cy="70" r="1.6"/><circle cx="560" cy="140" r="2"/>
+    <circle cx="690" cy="80" r="1.4"/><circle cx="420" cy="200" r="1.4"/><circle cx="180" cy="300" r="1.2"/>
+    <circle cx="640" cy="290" r="1.6"/>
+  </g>
+  <text x="400" y="380" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="800" font-size="78" fill="#f6f1ea">JUNUB-ADIK</text>
+  <text x="400" y="440" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-weight="600" font-size="30" letter-spacing="10" fill="#ffd27a">POSTER COMING SOON</text>
+</svg>
