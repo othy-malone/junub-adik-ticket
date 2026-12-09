@@ -8,6 +8,8 @@ scan the QR codes at the gate with their own phones.
 
 Taken in test mode (payment simulator, no real money or SMS).
 
+![Home page: the next event with the artist video playing behind it](docs/screenshots/home-video.jpg)
+
 | Event page | Pick tickets |
 |---|---|
 | ![Event page](docs/screenshots/event.jpg) | ![Ticket types and quantities](docs/screenshots/pick-tickets.jpg) |
